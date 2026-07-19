@@ -27,7 +27,7 @@ npm install
 docker compose up -d
 ```
 
-Az 5432-es port helyett **5434**-en fut (elkerülve az esetleges helyi port-ütközést más futó Postgres konténerekkel). A kapcsolati adatokat a `.env` tartalmazza (`.env.example` alapján).
+Az 5432-es port helyett **5434**-en fut (elkerülve az esetleges helyi port-ütközést más futó Postgres konténerekkel). A kapcsolati adatokat a `.env` tartalmazza (`.env.example` alapján). A konténer healthcheck-kel indul; a `docker compose ps` `(healthy)` állapota jelzi, hogy készen áll a migrációra (első indításkor, image-letöltéssel, ez pár másodpercig tarthat).
 
 ### 4. Migráció
 
@@ -74,3 +74,5 @@ Unit tesztek a `src/lib/`-ben: haversine-távolság (Budapest–Bécs ~214 km, 0
 ## Postgres MCP
 
 A `.mcp.json` a `postgres` MCP szervert konfigurálja (`@henkey/postgres-mcp-server`, read-only módban indul alapból) a helyi docker-compose-os adatbázisra, hogy fejlesztés közben séma és adat közvetlenül lekérdezhető legyen. Az engedélyezést a `.claude/settings.local.json` `enabledMcpjsonServers` mezője adja meg; az MCP kapcsolat az editor/CLI újraindítása után aktiválódik.
+
+A `.mcp.json`-ban szereplő adatbázis-jelszó triviális, csak helyi fejlesztésre szánt érték (nem éles titok) — a `docker-compose.yml`-ben definiált konténeren kívül máshol nem érvényes.

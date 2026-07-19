@@ -9,7 +9,15 @@ services:
     ports:
       - '5434:5432'
     volumes:
+      # postgres:18+ expects a single mount at /var/lib/postgresql (not the
+      # legacy /var/lib/postgresql/data); mounting at the old path makes the
+      # image refuse to start with a "pg_ctlcluster layout" error.
       - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U customer_distance -d customer_distance']
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
 volumes:
   postgres-data:

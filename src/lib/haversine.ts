@@ -17,9 +17,12 @@ export function haversineKm(
   const dLat = toRadians(lat2 - lat1);
   const dLon = toRadians(lon2 - lon1);
 
-  const a =
+  const rawA =
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) * Math.sin(dLon / 2) ** 2;
+  // Clamp against floating-point drift pushing rawA slightly outside [0, 1]
+  // for near-antipodal points, which would otherwise send sqrt(1 - a) to NaN.
+  const a = Math.min(1, Math.max(0, rawA));
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
   return EARTH_RADIUS_KM * c;

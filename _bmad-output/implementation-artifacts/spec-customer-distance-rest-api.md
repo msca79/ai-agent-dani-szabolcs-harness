@@ -3,7 +3,7 @@ title: 'Customer Distance REST API'
 type: 'feature'
 created: '2026-07-19'
 status: 'in-review'
-review_loop_iteration: 0
+review_loop_iteration: 1
 baseline_commit: '812e2655776689f2a892b5b5a2f015d7a3332690'
 context:
   - '{project-root}/_bmad-output/planning-artifacts/prds/prd-ai-agent-harness-2026-07-19/prd.md'
@@ -70,12 +70,23 @@ context:
 - [x] `src/db/seed.ts` -- idempotens, full-sync upsert seed a `docs/seed-customers.json`-ból -- FR-1
 - [x] `src/services/customer-distance.ts`, `src/routes/customers.ts`, `src/server.ts` -- két GET végpont -- FR-3, FR-4
 - [x] `README.md` -- futtatási útmutató -- MVP 6.1
+- [x] `src/services/customer-distance.test.ts` -- unit teszt a sort/tiebreak/DTO-allowlist logikára (I/O mátrix: rendezés, holtverseny, null-csoport, DTO-alak) -- pótolva review-loopback után (lásd Spec Change Log)
+- [x] `src/db/seed.test.ts` -- unit teszt a seed-validációra és duplikált név detekcióra -- pótolva review-loopback után
+- [x] `src/lib/resolve-port.test.ts` -- unit teszt a PORT env var validációra -- pótolva review-loopback után
+- [x] `src/lib/haversine.test.ts` kiegészítve near-antipodal esettel -- pótolva review-loopback után
 
 **Acceptance Criteria:**
 - Given a betöltött 15 soros seed, when `GET /customers/count`-ot hívom, then `{ "count": 15 }` érkezik.
 - Given a seed script kétszeri, azonos adatú lefuttatása, when megszámolom a `customers` sorokat, then a sorszám nem változik.
 - Given a `by-distance` lekérdezés, when a válaszban végigmegyek, then minden elem tartalmazza a `distanceKm`-et 1 tizedesre kerekítve, budapesti ügyfelek elöl, ismeretlen koordinátájúak a végén.
 - Given `npm test`, when lefut, then minden vitest teszt zöld.
+
+## Spec Change Log
+
+- **bad_spec** (review_loop_iteration 1, Blind Hunter + Edge Case Hunter): a spec sablon saját szabálya ("If an I/O Matrix is present, include a task to unit-test its edge cases") nem lett követve a Tasks & Acceptance-nél -- az I/O mátrix rendezés/tiebreak/null-csoport/DTO-alak sorai mellé nem került teszt-task, csak a haversine (FR-5) kapott expliciten. Amendment: 4 új task hozzáadva a Tasks & Acceptance-hez (lásd fent). **Nem lett kód-revert végrehajtva** -- a meglévő route/service implementáció a manuális curl-ellenőrzés és mindkét review pozitív visszajelzése szerint helyes és AD-4/AD-9-nek megfelelő volt, ezért a hiányzó tesztek tisztán additív pótlásként készültek, munka-eldobás nélkül. **KEEP:** a `customer-distance.ts` meglévő sort/DTO logikáját megtartottam, csak egy tiszta `buildDistanceSortedDtos` függvénybe emeltem ki DB-független tesztelhetőség céljából -- a viselkedés nem változott.
+- **patch** (review_loop_iteration 1): haversine near-antipodal float-drift clamp, seed.ts per-ügyfél try/catch + malformed-entry szűrés + duplikált név figyelmeztetés, PORT env var validáció (`src/lib/resolve-port.ts`), Postgres docker healthcheck + mount-konvenció komment, `.mcp.json`/README megjegyzés a triviális dev-jelszóról.
+- **reject** (review_loop_iteration 1): "pnpm-style `allowScripts` dead config" (Blind Hunter) -- téves, ez valódi npm 11 `approve-scripts` metaadat, működik; "docker volume mount unverified deviation" (Blind Hunter) -- már verifikálva korábban (postgres:18 image ténylegesen megköveteli ezt a mountot, az induláskori hiba bizonyította); "Fastify listen() sync throw" (Edge Case Hunter) -- elméleti, Fastify 5 dokumentáltan promise-alapú.
+- **defer** (review_loop_iteration 1): HTTP/integrációs szintű automatizált tesztek a két végpontra (jelenleg csak manuális curl + a service-szintű unit teszt fedi); graceful shutdown (`SIGINT`/`SIGTERM` -> `prisma.$disconnect()`) -- lásd `{implementation_artifacts}/deferred-work.md`.
 
 ## Design Notes
 

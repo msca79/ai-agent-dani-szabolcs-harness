@@ -32,4 +32,14 @@ describe('haversineKm', () => {
   it('does not throw for null coordinates', () => {
     expect(() => haversineKm(BUDAPEST.lat, BUDAPEST.lon, null, null)).not.toThrow();
   });
+
+  it('returns a finite ~half-circumference distance for a near-antipodal point (no NaN from float drift)', () => {
+    const antipodalLat = -BUDAPEST.lat;
+    const antipodalLon = BUDAPEST.lon > 0 ? BUDAPEST.lon - 180 : BUDAPEST.lon + 180;
+    const distance = haversineKm(BUDAPEST.lat, BUDAPEST.lon, antipodalLat, antipodalLon);
+    expect(distance).not.toBeNull();
+    expect(Number.isNaN(distance)).toBe(false);
+    expect(distance).toBeGreaterThan(19900);
+    expect(distance).toBeLessThan(20100);
+  });
 });
