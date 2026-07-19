@@ -2,7 +2,7 @@
 title: 'Customer Distance REST API'
 type: 'feature'
 created: '2026-07-19'
-status: 'in-progress'
+status: 'in-review'
 review_loop_iteration: 0
 baseline_commit: '812e2655776689f2a892b5b5a2f015d7a3332690'
 context:
