@@ -103,7 +103,7 @@ graph LR
 | TypeScript | 6.0.3 (utolsó érett pre-7.x major — a 7.0.2 GA csak napokkal e dokumentum előtt jelent meg, stabil programozott API csak 7.1-től, lásd Deferred) |
 | tsx (dev runner) | 4.23.1 |
 | Fastify | 5.10.0 |
-| Prisma / @prisma/client | 6.19.2 (`prev` dist-tag — érett, nem igényel driver adaptert, AD-8-at egyszerűen tartja igaznak; a 7.x major driver-adapter-kényszert és generátor-output-változást vezet be, lásd Deferred) |
+| Prisma / @prisma/client | 6.19.3 (`prev`-sáv patch verzió — érett, nem igényel driver adaptert, AD-8-at egyszerűen tartja igaznak; 6.19.2-ről 6.19.3-ra emelve implementáció közben egy `effect` tranzitív függőség magas súlyosságú `npm audit` találata miatt; a 7.x major driver-adapter-kényszert és generátor-output-változást vezet be, lásd Deferred) |
 | PostgreSQL | 18.x (docker-compose, `postgres:18` image — greenfield projekt, nincs örökölt adat, ami a 16-hoz kötné) |
 | vitest | 4.1.10 |
 
