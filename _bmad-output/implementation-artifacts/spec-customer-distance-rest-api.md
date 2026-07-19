@@ -63,13 +63,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `package.json`, `tsconfig.json`, `docker-compose.yml` -- projekt scaffold + helyi Postgres -- AD-1, AD-8 stack alapja
-- [ ] `prisma/schema.prisma` + migráció -- `customers` tábla AD-3 szerinti típusokkal -- adatmodell alap
-- [ ] `src/lib/haversine.ts` + `src/lib/haversine.test.ts` -- tiszta távolságszámítás + unit teszt (Bp-Bécs ~214km, 0km, null) -- FR-5
-- [ ] `src/lib/normalize-city.ts`, `src/lib/geocoding-reference.ts` (+ tesztek) -- robusztus település-egyeztetés -- FR-2
-- [ ] `src/db/seed.ts` -- idempotens, full-sync upsert seed a `docs/seed-customers.json`-ból -- FR-1
-- [ ] `src/services/customer-distance.ts`, `src/routes/customers.ts`, `src/server.ts` -- két GET végpont -- FR-3, FR-4
-- [ ] `README.md` -- futtatási útmutató -- MVP 6.1
+- [x] `package.json`, `tsconfig.json`, `docker-compose.yml` -- projekt scaffold + helyi Postgres -- AD-1, AD-8 stack alapja
+- [x] `prisma/schema.prisma` + migráció -- `customers` tábla AD-3 szerinti típusokkal -- adatmodell alap
+- [x] `src/lib/haversine.ts` + `src/lib/haversine.test.ts` -- tiszta távolságszámítás + unit teszt (Bp-Bécs ~214km, 0km, null) -- FR-5
+- [x] `src/lib/normalize-city.ts`, `src/lib/geocoding-reference.ts` (+ tesztek) -- robusztus település-egyeztetés -- FR-2
+- [x] `src/db/seed.ts` -- idempotens, full-sync upsert seed a `docs/seed-customers.json`-ból -- FR-1
+- [x] `src/services/customer-distance.ts`, `src/routes/customers.ts`, `src/server.ts` -- két GET végpont -- FR-3, FR-4
+- [x] `README.md` -- futtatási útmutató -- MVP 6.1
 
 **Acceptance Criteria:**
 - Given a betöltött 15 soros seed, when `GET /customers/count`-ot hívom, then `{ "count": 15 }` érkezik.
