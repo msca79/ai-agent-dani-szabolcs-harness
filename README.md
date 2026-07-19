@@ -19,5 +19,5 @@ A Bmad egy enterprise folyamatokat is támogató, jó-ha-ismered-különben-láb
 
 A kódban a bmad jobban dokumentált, jobban szétszálazta a felelősségeket, gondolt extra esetekre, mindenhez írt tesztet. 
 
-**Ha full automatán kellene dolgoznom, és nem érdekel semmi, csak a cél, akkor bmad.**
+**Ha full automatán kellene dolgoznom, és nem érdekel semmi, csak a cél, akkor bmad.**   
 **Ha a mostani fejlesztési folyamataimat támogatánám, akkor superpowers.**
