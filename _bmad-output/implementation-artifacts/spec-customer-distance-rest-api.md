@@ -2,7 +2,7 @@
 title: 'Customer Distance REST API'
 type: 'feature'
 created: '2026-07-19'
-status: 'in-review'
+status: 'done'
 review_loop_iteration: 1
 baseline_commit: '812e2655776689f2a892b5b5a2f015d7a3332690'
 context:
@@ -100,3 +100,53 @@ Réteges felépítés (AD-1–AD-4): route handler csak HTTP shape, `services/` 
 - `npm run seed` (kétszer egymás után) -- expected: mindkétszer 15 sor, nincs hiba
 - `npm test` -- expected: minden vitest teszt zöld (haversine: ~214km, 0km, null eset)
 - `npm run dev` majd `curl localhost:3000/customers/count` és `curl localhost:3000/customers/by-distance` -- expected: FR-3/FR-4 szerinti válasz
+
+## Suggested Review Order
+
+**Adatmodell**
+
+- Prisma séma, AD-3 szerinti oszloptípusok, `name` mint idempotens seed natural key.
+  [`schema.prisma:10`](../../prisma/schema.prisma#L10)
+
+**Rendezés és DTO (a legkritikusabb üzleti logika, AD-4/AD-9)**
+
+- Tiszta, DB-független függvény: nyers-távolság rendezés, name-tiebreak (numerikus és null-csoport egyaránt), fix DTO-mezők.
+  [`customer-distance.ts:33`](../../src/services/customer-distance.ts#L33)
+
+- Kerekítés csak itt, a rendezést nem befolyásolja -- lásd a sort komparátort felette.
+  [`customer-distance.ts:44`](../../src/services/customer-distance.ts#L44)
+
+**Geokódolás és normalizálás (FR-2)**
+
+- Ékezet/case-független lookup, Budapest-prefix szabály (kerületek, deferred pontosítással).
+  [`geocoding-reference.ts:28`](../../src/lib/geocoding-reference.ts#L28)
+
+- Near-antipodal float-drift clamp -- review-loopback után pótolt védelem.
+  [`haversine.ts:25`](../../src/lib/haversine.ts#L25)
+
+**Idempotens seed (FR-1, AD-5)**
+
+- Belépési pont; per-ügyfél try/catch, hogy egy hibás rekord ne állítsa meg a teljes futást.
+  [`seed.ts:47`](../../src/db/seed.ts#L47)
+
+- Malformed-entry szűrés és duplikált név detekció -- review-loopback után pótolt robusztusság.
+  [`seed.ts:17`](../../src/db/seed.ts#L17)
+
+**HTTP réteg (FR-3, FR-4, AD-2)**
+
+- Route handlerek: csak HTTP shape, minden logika a service/lib rétegben.
+  [`customers.ts:6`](../../src/routes/customers.ts#L6)
+
+- PORT env var validáció -- review-loopback után pótolt védelem.
+  [`server.ts:9`](../../src/server.ts#L9)
+
+**Peripheriák**
+
+- Postgres healthcheck és a postgres:18 mount-konvenció magyarázata.
+  [`docker-compose.yml:16`](../../docker-compose.yml#L16)
+
+- Unit tesztek a rendezés/DTO logikára.
+  [`customer-distance.test.ts:1`](../../src/services/customer-distance.test.ts#L1)
+
+- Unit tesztek a seed-validációra és duplikáció-detekcióra.
+  [`seed.test.ts:1`](../../src/db/seed.test.ts#L1)
