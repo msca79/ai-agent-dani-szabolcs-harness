@@ -115,7 +115,7 @@ dist/
 - [ ] **Step 6: Write `.env.example`**
 
 ```
-DATABASE_URL="postgres://postgres:postgres@localhost:5432/customers"
+DATABASE_URL="postgres://postgres:postgres@localhost:5434/customers"
 ```
 
 - [ ] **Step 7: Create local `.env`**
@@ -259,7 +259,7 @@ git commit -m "feat: add haversine distance calculation with tests"
 
 **Interfaces:**
 - Consumes: `.env` `DATABASE_URL` from Task 1.
-- Produces: a running local Postgres on `localhost:5432`, DB `customers`; Prisma `Customer` model with fields `id, name, telepules, lat, lon, budget, note`; `export const prisma: PrismaClient` from `src/lib/prisma.ts`, consumed by Task 5 (seed) and Task 6/7 (routes).
+- Produces: a running local Postgres on `localhost:5434`, DB `customers`; Prisma `Customer` model with fields `id, name, telepules, lat, lon, budget, note`; `export const prisma: PrismaClient` from `src/lib/prisma.ts`, consumed by Task 5 (seed) and Task 6/7 (routes).
 
 - [ ] **Step 1: Write `docker-compose.yml`**
 
@@ -272,7 +272,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: customers
     ports:
-      - "5432:5432"
+      - "5434:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
@@ -678,7 +678,7 @@ git commit -m "feat: add GET /customers/by-distance sorted endpoint"
       "args": [
         "-y",
         "@modelcontextprotocol/server-postgres",
-        "postgres://postgres:postgres@localhost:5432/customers"
+        "postgres://postgres:postgres@localhost:5434/customers"
       ]
     }
   }
